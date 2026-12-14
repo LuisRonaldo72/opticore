@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptiCore · BODEX, inventario y rutas para almacenes</title>
+<meta name="description" content="OptiCore hace BODEX: inventario, punto de venta, plano del almacén con rutas de recolección e IA de pronósticos. Funciona en la red del almacén, sin internet.">
+<!-- Repositorio de GitHub donde están las descargas (lo llena publicar.ps1). Vacío = descargas sin publicar. -->
+<meta name="repo" content="LuisRonaldo72/opticore">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="cab">
+  <a class="marca" href="#inicio" aria-label="OptiCore, inicio">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="3" y="3" width="34" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <path d="M11 29V18h9v-7h9" fill="none" stroke="var(--ruta)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="29" cy="11" r="3.6" fill="var(--cinta)" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <span>OptiCore</span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#bodex">BODEX</a>
+    <a href="#descargas">Descargas</a>
+    <a href="#instalar">Instalación</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
+</header>
+
+<main id="inicio">
+
+<section class="heroe">
+  <div class="heroe-txt">
+    <h1>BODEX lleva el inventario, las ventas y las rutas de tu almacén.</h1>
+    <p class="lead">Lo hace OptiCore. Se instala en una computadora del almacén y tu equipo lo usa desde su PC o su teléfono, por el Wi-Fi, aunque no haya internet.</p>
+    <div class="acciones">
+      <a class="btn btn-cinta" data-descarga="exe" href="#descargas">Descargar para Windows</a>
+      <a class="btn btn-linea" data-descarga="apk" href="#descargas">Descargar para Android</a>
+    </div>
+    <p class="nota">Versión 1.1.0, para Windows 10 y 11 y Android 8 o más nuevo.</p>
+  </div>
+
+  <figure class="plano" aria-labelledby="plano-pie">
+    <svg viewBox="0 0 600 430" role="img" aria-label="Plano de un almacén con cuatro paradas de recolección unidas por la ruta más corta">
+      <rect class="piso" x="8" y="8" width="584" height="414" rx="14"/>
+      <!-- pasillos marcados con cinta -->
+      <g class="cinta-piso">
+        <path d="M30 40H570M30 370H570M195 40V370M315 40V370M435 40V370"/>
+      </g>
+      <!-- anaqueles -->
+      <g class="anaqueles">
+        <g><rect x="110" y="70" width="50" height="270" rx="4"/><path d="M110 160h50M110 250h50"/></g>
+        <g><rect x="230" y="70" width="50" height="270" rx="4"/><path d="M230 160h50M230 250h50"/></g>
+        <g><rect x="350" y="70" width="50" height="270" rx="4"/><path d="M350 160h50M350 250h50"/></g>
+        <g><rect x="470" y="70" width="50" height="270" rx="4"/><path d="M470 160h50M470 250h50"/></g>
+      </g>
+      <g class="etiquetas">
+        <rect x="120" y="78" width="30" height="20" rx="3"/><text x="135" y="93">A</text>
+        <rect x="240" y="78" width="30" height="20" rx="3"/><text x="255" y="93">B</text>
+        <rect x="360" y="78" width="30" height="20" rx="3"/><text x="375" y="93">C</text>
+        <rect x="480" y="78" width="30" height="20" rx="3"/><text x="495" y="93">D</text>
+      </g>
+      <!-- casillas que se recogen -->
+      <g class="casillas">
+        <rect x="150" y="232" width="10" height="36" rx="2"/>
+        <rect x="150" y="102" width="10" height="36" rx="2"/>
+        <rect x="280" y="182" width="10" height="36" rx="2"/>
+        <rect x="400" y="142" width="10" height="36" rx="2"/>
+      </g>
+      <!-- despacho -->
+      <rect class="despacho" x="20" y="348" width="74" height="50" rx="6"/>
+      <text class="despacho-txt" x="57" y="377">Despacho</text>
+      <!-- ruta -->
+      <path class="ruta" pathLength="1000" d="M94 373H195V40H315V370H435V160V373H94"/>
+      <g class="paradas">
+        <g style="--n:1"><circle cx="195" cy="250" r="13"/><text x="195" y="255">1</text></g>
+        <g style="--n:2"><circle cx="195" cy="120" r="13"/><text x="195" y="125">2</text></g>
+        <g style="--n:3"><circle cx="315" cy="200" r="13"/><text x="315" y="205">3</text></g>
+        <g style="--n:4"><circle cx="435" cy="160" r="13"/><text x="435" y="165">4</text></g>
+      </g>
+    </svg>
+    <figcaption id="plano-pie">Cuatro productos de un pedido, en el orden que recorre menos metros. BODEX lo calcula con el plano real de tu almacén, con sus pisos, escaleras y elevadores.</figcaption>
+  </figure>
+</section>
+
+<section id="bodex" class="bodex">
+  <h2>Qué hace BODEX</h2>
+
+  <article class="funcion">
+    <div class="funcion-txt">
+      <h3>Sabe qué hay y dónde está</h3>
+      <p>Cada producto con su anaquel, nivel, cantidad y fecha de llegada. Las entradas, salidas y traspasos entre sucursales quedan registrados con quién los hizo.</p>
+      <p>Escanea los códigos de barras que ya traen los productos, con una pistola USB o con la cámara del teléfono.</p>
+    </div>
+    <img src="img/pc-mercancia.webp" width="1400" height="730" loading="lazy" alt="Pantalla de Mercancía de BODEX con la lista de productos, su anaquel y su cantidad">
+  </article>
+
+  <article class="funcion">
+    <div class="funcion-txt">
+      <h3>Te dice por dónde caminar</h3>
+      <p>Dibujas el almacén una vez: anaqueles, pasillos, pisos, escaleras y elevadores. Para cada pedido, BODEX ordena las paradas y traza el camino más corto, y te avisa si algo pide carrito o montacargas.</p>
+      <p>Si un pasillo se cierra, la ruta lo rodea.</p>
+    </div>
+    <img src="img/pc-recoleccion.webp" width="1400" height="730" loading="lazy" alt="Recolección de BODEX con la ruta dibujada sobre el plano del almacén">
+  </article>
+
+  <article class="funcion">
+    <div class="funcion-txt">
+      <h3>Cobra en el mostrador</h3>
+      <p>Punto de venta con efectivo y tarjeta, cuentas por cobrar, promociones automáticas, devoluciones y corte de caja por turno.</p>
+    </div>
+    <img src="img/pc-ven-nueva.webp" width="1400" height="730" loading="lazy" alt="Punto de venta de BODEX con el ticket y los botones de cobro">
+  </article>
+
+  <article class="funcion">
+    <div class="funcion-txt">
+      <h3>Se adelanta a lo que vas a vender</h3>
+      <p>La IA de BODEX aprende de tus ventas: pronostica cuánto se va a vender, sugiere qué pedir al proveedor, propone promociones para lo que no se mueve y avisa de mermas o ventas raras.</p>
+      <p>Corre en tu propia computadora. Tus datos no salen del almacén.</p>
+    </div>
+    <img src="img/pc-ia-pronostico.webp" width="1400" height="730" loading="lazy" alt="Pronóstico de ventas de la IA de BODEX con una gráfica por día">
+  </article>
+
+  <article class="funcion funcion-tel">
+    <div class="funcion-txt">
+      <h3>Va en el bolsillo de tu equipo</h3>
+      <p>El almacenista recoge con el teléfono en la mano, el vendedor cobra desde el piso y el gerente revisa la IA donde esté. Es el mismo BODEX, acomodado a la pantalla chica.</p>
+    </div>
+    <div class="teles">
+      <img src="img/tel-recoleccion.webp" width="540" height="993" loading="lazy" alt="Recolección en el teléfono">
+      <img src="img/tel-caj-nueva.webp" width="540" height="993" loading="lazy" alt="Venta en el teléfono">
+      <img src="img/tel-ia.webp" width="540" height="993" loading="lazy" alt="IA en el teléfono">
+    </div>
+  </article>
+</section>
+
+<section id="descargas" class="descargas">
+  <h2>Descargas</h2>
+  <p class="aviso-pub" hidden>Las descargas se activan en cuanto se publique esta página en GitHub.</p>
+
+  <ul class="archivos">
+    <li>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <div>
+        <h3>BODEX para Windows</h3>
+        <p>Un solo instalador: al abrirlo eliges si esta computadora es el servidor o se conecta a él. Trae su propio Java.</p>
+        <p class="meta">BODEX-Setup.exe, 211 MB, Windows 10 y 11 de 64 bits</p>
+      </div>
+      <a class="btn btn-cinta" data-descarga="exe" href="#descargas">Descargar .exe</a>
+    </li>
+    <li>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+      <div>
+        <h3>BODEX para Android</h3>
+        <p>Encuentra solo el servidor en el Wi-Fi del almacén. Usa la cámara para escanear.</p>
+        <p class="meta">BODEX.apk, 0.7 MB, Android 8 o más nuevo</p>
+      </div>
+      <a class="btn btn-cinta" data-descarga="apk" href="#descargas">Descargar .apk</a>
+    </li>
+    <li>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+      <div>
+        <h3>Manual de usuario</h3>
+        <p>Cada pantalla explicada con capturas, por rol: gerente, supervisor, vendedor, cajero y almacenista.</p>
+        <p class="meta">PDF de 24 páginas, 5 MB</p>
+      </div>
+      <a class="btn btn-linea" href="manuales/BODEX-Manual-de-usuario.pdf" download>Descargar PDF</a>
+    </li>
+    <li>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 13l-1.5 1.5 1.5 1.5M15.5 13l1.5 1.5-1.5 1.5"/></svg>
+      <div>
+        <h3>Manual técnico</h3>
+        <p>Arquitectura, base de datos, API, seguridad, respaldos y actualizaciones.</p>
+        <p class="meta">PDF de 12 páginas, 0.3 MB</p>
+      </div>
+      <a class="btn btn-linea" href="manuales/BODEX-Manual-tecnico.pdf" download>Descargar PDF</a>
+    </li>
+  </ul>
+
+  <div class="avisos">
+    <p><b>Windows</b> va a mostrar «Windows protegió su PC» porque el instalador todavía no tiene firma de pago. Pulsa <i>Más información</i> y luego <i>Ejecutar de todas formas</i>.</p>
+    <p><b>Android</b> te pedirá permitir «Instalar apps desconocidas» la primera vez, porque BODEX no viene de la Play Store.</p>
+    <p><b>iPhone</b> no necesita descarga: abre en Safari la dirección del servidor y elige <i>Compartir › Agregar a inicio</i>.</p>
+  </div>
+
+  <details class="huellas">
+    <summary>Comprobar que el archivo no fue alterado (SHA-256)</summary>
+    <dl>
+      <dt>BODEX-Setup.exe</dt><dd>974cde3a051813642c0e76a887bfd28968dfe3f486fef0ef7ad2b80ffd82541e</dd>
+      <dt>BODEX.apk</dt><dd>f6b77b9a1493a51fca88475f3964c3ccc16810c7cb907fc8b729e32d832639e1</dd>
+    </dl>
+    <p>En Windows: <code>Get-FileHash .\BODEX-Setup.exe</code></p>
+  </details>
+</section>
+
+<section id="instalar" class="instalar">
+  <h2>Cómo se instala</h2>
+  <p class="lead">Una computadora del almacén guarda los datos y las demás se conectan a ella por el Wi-Fi. No hace falta internet, pero esa computadora tiene que estar prendida mientras se trabaja.</p>
+  <ol class="pasos">
+    <li>
+      <h3>La computadora servidor</h3>
+      <p>Instala <a href="https://dev.mysql.com/downloads/installer/" rel="noopener">MySQL 8</a> y luego BODEX-Setup.exe. Al abrir BODEX elige <i>Ser el servidor de BODEX</i> y escribe la contraseña de MySQL una vez. BODEX crea su base, su certificado de seguridad y su respaldo diario.</p>
+    </li>
+    <li>
+      <h3>Las demás computadoras</h3>
+      <p>Instala el mismo BODEX-Setup.exe y elige <i>Conectarse al servidor</i>. Busca el servidor solo en la red.</p>
+    </li>
+    <li>
+      <h3>Los teléfonos Android</h3>
+      <p>Conéctalos al mismo Wi-Fi, instala BODEX.apk y ábrelo. También puedes descargarlo desde el servidor: ícono de BODEX junto al reloj › <i>Instalar en teléfonos</i>.</p>
+    </li>
+    <li>
+      <h3>Entrar</h3>
+      <p>Cada empleado entra con su ID y su contraseña, y ve solo lo que le toca según su rol. La primera vez, BODEX le enseña la pantalla con un recorrido corto.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="nosotros" class="nosotros">
+  <h2>Nosotros</h2>
+  <p>OptiCore desarrolla software para la operación de almacenes y centros de distribución. Nació como proyecto de Ingeniería en Sistemas Computacionales en el Tecnológico de Estudios Superiores de Huichapan.</p>
+  <p>BODEX es nuestro primer producto. Lo diseñamos pensando en un centro de distribución real: el que recibe, acomoda, recoge, vende y tiene que cuadrar la caja todos los días.</p>
+  <p class="firma">Luis Ronaldo Hernández Juárez<br><span>Ingeniería en Sistemas Computacionales, TESH</span></p>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p>© 2026 OptiCore. BODEX es un producto de OptiCore.</p>
+  <p>Letra Plus Jakarta Sans, con licencia SIL Open Font License.</p>
+</footer>
+
+<script src="sitio.js"></script>
+</body>
+</html>

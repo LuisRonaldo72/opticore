@@ -1,0 +1,158 @@
+/* OptiCore · página pública. Paleta de piso de almacén: concreto, tinta, cinta de seguridad y la ruta. */
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --concreto:#E3E5E1;   /* fondo: piso de concreto */
+  --losa:#F6F7F4;       /* superficies claras */
+  --tinta:#1B262C;      /* texto y trazos */
+  --gris:#56625F;       /* texto secundario */
+  --anaquel:#A9B1AE;    /* anaqueles del plano */
+  --cinta:#F5C518;      /* cinta amarilla de seguridad: acción principal */
+  --ruta:#0E7C66;       /* la ruta */
+  --borde:#C4C9C5;
+  --ancho:1160px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--concreto);color:var(--tinta);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ruta);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ruta);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1.6rem}
+h3{font-size:1.2rem;font-weight:750}
+p{margin:0 0 .9em}
+main>section{max-width:var(--ancho);margin:0 auto;padding:88px 24px}
+
+/* ---------- cabecera ---------- */
+.cab{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px max(24px,calc((100% - var(--ancho))/2 + 24px));background:#e3e5e1e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.marca{display:flex;align-items:center;gap:10px;color:var(--tinta);text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo{width:34px;height:34px;color:var(--tinta)}
+.cab nav{display:flex;gap:6px}
+.cab nav a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px}
+.cab nav a:hover{background:#1b262c12}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:750;font-size:1rem;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-cinta{background:var(--cinta);color:var(--tinta);box-shadow:0 2px 0 #b8900a}
+.btn-cinta:hover{transform:translateY(-1px);box-shadow:0 4px 0 #b8900a}
+.btn-cinta:active{transform:translateY(1px);box-shadow:0 1px 0 #b8900a}
+.btn-linea{color:var(--tinta);border:2px solid var(--tinta)}
+.btn-linea:hover{background:var(--tinta);color:var(--losa)}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- héroe ---------- */
+.heroe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding-top:72px}
+.heroe h1{font-size:clamp(2.3rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:22px;max-width:14ch}
+.lead{font-size:1.15rem;color:var(--gris);max-width:44ch}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.nota{font-size:.9rem;color:var(--gris)}
+
+.plano{margin:0}
+.plano svg{width:100%;height:auto;display:block}
+.plano figcaption{font-size:.92rem;color:var(--gris);margin-top:12px;max-width:52ch}
+.piso{fill:var(--losa);stroke:var(--borde);stroke-width:2}
+.cinta-piso path{fill:none;stroke:var(--cinta);stroke-width:30;stroke-linecap:round;opacity:.22}
+.anaqueles rect{fill:var(--anaquel)}
+.anaqueles path{stroke:var(--losa);stroke-width:2}
+.etiquetas rect{fill:var(--losa);stroke:var(--tinta);stroke-width:1.5}
+.etiquetas text{font:800 13px 'Plus Jakarta Sans',sans-serif;fill:var(--tinta);text-anchor:middle}
+.casillas rect{fill:var(--cinta);stroke:var(--tinta);stroke-width:1.2}
+.despacho{fill:var(--tinta)}
+.despacho-txt{font:700 11px 'Plus Jakarta Sans',sans-serif;fill:var(--losa);text-anchor:middle}
+.ruta{fill:none;stroke:var(--ruta);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.paradas circle{fill:var(--losa);stroke:var(--ruta);stroke-width:4}
+.paradas text{font:800 13px 'Plus Jakarta Sans',sans-serif;fill:var(--tinta);text-anchor:middle}
+
+/* La única animación sin que la pidas: la ruta se traza una vez y las paradas aparecen en orden. */
+@media (prefers-reduced-motion:no-preference){
+  .ruta{stroke-dasharray:1000;stroke-dashoffset:1000;animation:trazar 3.2s .5s cubic-bezier(.45,0,.25,1) forwards}
+  .paradas g{opacity:0;transform-box:fill-box;transform-origin:center;animation:parada .4s forwards}
+  .paradas g:nth-child(1){animation-delay:1.05s}
+  .paradas g:nth-child(2){animation-delay:1.35s}
+  .paradas g:nth-child(3){animation-delay:2.05s}
+  .paradas g:nth-child(4){animation-delay:2.6s}
+}
+/* Con JS, el trazo espera a que el plano esté a la vista (en el teléfono queda más abajo). */
+html:not(.sin-js) .plano:not(.ver) .ruta,html:not(.sin-js) .plano:not(.ver) .paradas g{animation-play-state:paused}
+@keyframes trazar{to{stroke-dashoffset:0}}
+@keyframes parada{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+
+/* ---------- qué hace ---------- */
+.funcion{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:center;padding:40px 0;border-top:1px solid var(--borde)}
+.funcion:nth-of-type(even){grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+.funcion:nth-of-type(even) .funcion-txt{order:2}
+.funcion-txt h3{font-size:1.5rem;font-weight:800;margin-bottom:12px}
+.funcion-txt p{color:var(--gris);max-width:42ch}
+.funcion img{border-radius:10px;border:1px solid var(--borde);box-shadow:0 18px 40px -24px #1b262c66;background:var(--losa)}
+.teles{display:flex;gap:18px;justify-content:center}
+.teles img{width:30%;max-width:200px;border-radius:22px;border:6px solid var(--tinta)}
+
+/* ---------- descargas ---------- */
+.descargas{background:var(--losa);border-radius:18px;max-width:calc(var(--ancho) - 48px)!important;padding:64px clamp(20px,5vw,64px)!important;margin:40px auto!important}
+.aviso-pub{background:#f5c51833;border-left:4px solid var(--cinta);padding:10px 14px;border-radius:6px}
+.archivos{list-style:none;margin:0;padding:0}
+.archivos li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--borde)}
+.archivos li:first-child{border-top:1px solid var(--borde)}
+.archivos h3{margin-bottom:4px}
+.archivos p{color:var(--gris);margin:0 0 4px;max-width:60ch}
+.archivos .meta{font-size:.88rem;color:var(--tinta);font-weight:600}
+.ico{width:40px;height:40px;fill:none;stroke:var(--tinta);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.avisos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;font-size:.93rem;color:var(--gris)}
+.avisos b{color:var(--tinta)}
+.huellas{margin-top:24px;font-size:.9rem}
+.huellas summary{cursor:pointer;font-weight:700}
+.huellas dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0}
+.huellas dt{font-weight:700}
+.huellas dd{margin:0;font-family:Consolas,monospace;font-size:.82rem;overflow-wrap:anywhere;color:var(--gris)}
+code{font-family:Consolas,monospace;background:#1b262c10;padding:2px 6px;border-radius:4px;font-size:.88em}
+
+/* ---------- instalación (una secuencia de verdad: va numerada) ---------- */
+.instalar .lead{margin-bottom:36px;max-width:60ch}
+.pasos{list-style:none;counter-reset:paso;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.pasos li{counter-increment:paso;position:relative;padding:58px 24px 0 0}
+.pasos li::before{content:counter(paso);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--losa);border:3px solid var(--ruta);display:grid;place-items:center;font-weight:800;z-index:1}
+.pasos li::after{content:'';position:absolute;top:18px;left:38px;right:0;height:3px;background:var(--ruta);opacity:.35}
+.pasos li:last-child::after{display:none}
+.pasos h3{margin-bottom:8px}
+.pasos p{color:var(--gris);font-size:.95rem}
+
+/* ---------- nosotros ---------- */
+.nosotros{border-top:1px solid var(--borde)}
+.nosotros p{max-width:62ch;font-size:1.1rem}
+.firma{margin-top:24px;font-weight:750}
+.firma span{font-weight:500;color:var(--gris);font-size:.95rem}
+
+.pie{max-width:var(--ancho);margin:0 auto;padding:28px 24px 48px;font-size:.85rem;color:var(--gris);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--borde)}
+.pie p{margin:0}
+
+/* ---------- pantallas medianas y teléfono ---------- */
+@media (max-width:900px){
+  .heroe{grid-template-columns:1fr;gap:36px}
+  .funcion,.funcion:nth-of-type(even){grid-template-columns:1fr;gap:22px}
+  .funcion:nth-of-type(even) .funcion-txt{order:0}
+  .avisos{grid-template-columns:1fr;gap:10px}
+  .pasos{grid-template-columns:1fr 1fr;row-gap:32px}
+  .pasos li:nth-child(2)::after{display:none}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  main>section{padding:56px 18px}
+  .cab{padding:10px 16px}
+  .cab nav{display:none}
+  .heroe{padding-top:36px}
+  .acciones .btn{flex:1 1 100%}
+  .archivos li{grid-template-columns:36px minmax(0,1fr);gap:14px}
+  .archivos li .btn{grid-column:1/-1}
+  .ico{width:32px;height:32px}
+  .pasos{grid-template-columns:1fr}
+  .pasos li{padding:0 0 0 56px;min-height:44px}
+  .pasos li::after{top:38px;left:18px;width:3px;height:calc(100% - 12px);right:auto}
+  .pasos li:nth-child(2)::after{display:block}
+  .teles{gap:10px}
+  .teles img{border-width:4px;border-radius:16px}
+  .descargas{margin:16px 12px!important;padding:40px 18px!important}
+}
