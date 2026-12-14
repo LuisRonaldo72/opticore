@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OptiCore · BODEX, inventario y rutas para almacenes</title>
 <meta name="description" content="OptiCore hace BODEX: inventario, punto de venta, plano del almacén con rutas de recolección e IA de pronósticos. Funciona en la red del almacén, sin internet.">
+<meta name="theme-color" content="#1B262C">
 <!-- Repositorio de GitHub donde están las descargas (lo llena publicar.ps1). Vacío = descargas sin publicar. -->
 <meta name="repo" content="LuisRonaldo72/opticore">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
+<a class="saltar" href="#inicio">Saltar al contenido</a>
 
 <header class="cab">
   <a class="marca" href="#inicio" aria-label="OptiCore, inicio">
@@ -22,34 +24,33 @@
     <span>OptiCore</span>
   </a>
   <nav aria-label="Secciones">
-    <a href="#bodex">BODEX</a>
-    <a href="#descargas">Descargas</a>
+    <a href="#resolvemos">Qué resolvemos</a>
+    <a href="#bodex">Producto</a>
+    <a href="#seguridad">Seguridad</a>
     <a href="#instalar">Instalación</a>
     <a href="#nosotros">Nosotros</a>
   </nav>
+  <a class="btn btn-cinta btn-chico" href="#descargas">Descargas</a>
 </header>
 
 <main id="inicio">
 
 <section class="heroe">
   <div class="heroe-txt">
-    <h1>BODEX lleva el inventario, las ventas y las rutas de tu almacén.</h1>
-    <p class="lead">Lo hace OptiCore. Se instala en una computadora del almacén y tu equipo lo usa desde su PC o su teléfono, por el Wi-Fi, aunque no haya internet.</p>
+    <p class="producto"><b>BODEX</b> por OptiCore</p>
+    <h1>El inventario, las ventas y las rutas de tu almacén, en un solo sistema.</h1>
+    <p class="lead">Se instala en una computadora del almacén. Tu equipo lo usa desde su PC o su teléfono por el Wi-Fi, aunque no haya internet, y los datos nunca salen de tu bodega.</p>
     <div class="acciones">
       <a class="btn btn-cinta" data-descarga="exe" href="#descargas">Descargar para Windows</a>
       <a class="btn btn-linea" data-descarga="apk" href="#descargas">Descargar para Android</a>
     </div>
-    <p class="nota">Versión 1.2.0, para Windows 10 y 11 y Android 8 o más nuevo.</p>
+    <p class="nota">Versión 1.2.0 para Windows 10 y 11, Android 8 o más nuevo y iPhone desde el navegador.</p>
   </div>
 
   <figure class="plano" aria-labelledby="plano-pie">
     <svg viewBox="0 0 600 430" role="img" aria-label="Plano de un almacén con cuatro paradas de recolección unidas por la ruta más corta">
       <rect class="piso" x="8" y="8" width="584" height="414" rx="14"/>
-      <!-- pasillos marcados con cinta -->
-      <g class="cinta-piso">
-        <path d="M30 40H570M30 370H570M195 40V370M315 40V370M435 40V370"/>
-      </g>
-      <!-- anaqueles -->
+      <g class="cinta-piso"><path d="M30 40H570M30 370H570M195 40V370M315 40V370M435 40V370"/></g>
       <g class="anaqueles">
         <g><rect x="110" y="70" width="50" height="270" rx="4"/><path d="M110 160h50M110 250h50"/></g>
         <g><rect x="230" y="70" width="50" height="270" rx="4"/><path d="M230 160h50M230 250h50"/></g>
@@ -62,17 +63,14 @@
         <rect x="360" y="78" width="30" height="20" rx="3"/><text x="375" y="93">C</text>
         <rect x="480" y="78" width="30" height="20" rx="3"/><text x="495" y="93">D</text>
       </g>
-      <!-- casillas que se recogen -->
       <g class="casillas">
         <rect x="150" y="232" width="10" height="36" rx="2"/>
         <rect x="150" y="102" width="10" height="36" rx="2"/>
         <rect x="280" y="182" width="10" height="36" rx="2"/>
         <rect x="400" y="142" width="10" height="36" rx="2"/>
       </g>
-      <!-- despacho -->
       <rect class="despacho" x="20" y="348" width="74" height="50" rx="6"/>
       <text class="despacho-txt" x="57" y="377">Despacho</text>
-      <!-- ruta -->
       <path class="ruta" pathLength="1000" d="M94 373H195V40H315V370H435V160V373H94"/>
       <g class="paradas">
         <g style="--n:1"><circle cx="195" cy="250" r="13"/><text x="195" y="255">1</text></g>
@@ -85,8 +83,38 @@
   </figure>
 </section>
 
+<!-- Ficha técnica: datos concretos del producto, como la etiqueta de un anaquel -->
+<section class="ficha" aria-label="Ficha técnica de BODEX">
+  <dl>
+    <div><dt>Dónde corre</dt><dd>En una computadora de tu almacén</dd></div>
+    <div><dt>Quién lo usa</dt><dd>Seis roles, cada uno con su pantalla</dd></div>
+    <div><dt>Desde dónde</dt><dd>PC con Windows, Android y iPhone</dd></div>
+    <div><dt>Internet</dt><dd>No lo necesita: trabaja por el Wi-Fi local</dd></div>
+  </dl>
+</section>
+
+<section id="resolvemos" class="resolvemos">
+  <div class="enc">
+    <h2>Qué resolvemos</h2>
+    <p class="lead">Los problemas de todos los días en un centro de distribución, y lo que hace BODEX con cada uno.</p>
+  </div>
+  <table class="antes">
+    <thead><tr><th scope="col">En el almacén pasa que…</th><th scope="col">Con BODEX</th></tr></thead>
+    <tbody>
+      <tr><td>Nadie sabe en qué anaquel quedó un producto hasta que alguien lo busca a pie.</td><td>Cada pieza tiene anaquel, nivel y piso. Se encuentra desde la PC o escaneando su código.</td></tr>
+      <tr><td>El almacenista recorre la bodega de ida y vuelta para surtir un pedido.</td><td>BODEX ordena las paradas y traza el camino más corto, entre pisos si hace falta.</td></tr>
+      <tr><td>La caja no cuadra al final del turno y no se sabe por qué.</td><td>Cada venta, devolución y corte queda registrado con quién lo hizo y a qué hora.</td></tr>
+      <tr><td>Se pide al proveedor a ojo: sobra de lo que no se vende y falta de lo que sí.</td><td>La IA pronostica la venta de cada producto y sugiere cuánto pedir y qué poner en promoción.</td></tr>
+      <tr><td>Un empleado entra al sistema fuera de su turno o ve lo que no le toca.</td><td>Horarios, vacaciones y permisos por rol. Fuera de turno, el sistema no lo deja entrar.</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section id="bodex" class="bodex">
-  <h2>Qué hace BODEX</h2>
+  <div class="enc">
+    <h2>El producto</h2>
+    <p class="lead">BODEX reúne lo que hoy se lleva en libretas, hojas de cálculo y la memoria del encargado.</p>
+  </div>
 
   <article class="funcion">
     <div class="funcion-txt">
@@ -100,7 +128,7 @@
   <article class="funcion">
     <div class="funcion-txt">
       <h3>Te dice por dónde caminar</h3>
-      <p>Dibujas el almacén una vez: anaqueles, pasillos, pisos, escaleras y elevadores. Para cada pedido, BODEX ordena las paradas y traza el camino más corto, y te avisa si algo pide carrito o montacargas.</p>
+      <p>Dibujas el almacén una vez: anaqueles, pasillos, pisos, escaleras y elevadores. Para cada pedido, BODEX ordena las paradas, traza el camino más corto y avisa si algo pide carrito o montacargas.</p>
       <p>Si un pasillo se cierra, la ruta lo rodea.</p>
     </div>
     <img src="img/pc-recoleccion.webp" width="1400" height="730" loading="lazy" alt="Recolección de BODEX con la ruta dibujada sobre el plano del almacén">
@@ -118,7 +146,7 @@
     <div class="funcion-txt">
       <h3>Se adelanta a lo que vas a vender</h3>
       <p>La IA de BODEX aprende de tus ventas: pronostica cuánto se va a vender, sugiere qué pedir al proveedor, propone promociones para lo que no se mueve y avisa de mermas o ventas raras.</p>
-      <p>Corre en tu propia computadora. Tus datos no salen del almacén.</p>
+      <p>Corre en tu propia computadora, sin servicios externos.</p>
     </div>
     <img src="img/pc-ia-pronostico.webp" width="1400" height="730" loading="lazy" alt="Pronóstico de ventas de la IA de BODEX con una gráfica por día">
   </article>
@@ -126,7 +154,7 @@
   <article class="funcion funcion-tel">
     <div class="funcion-txt">
       <h3>Va en el bolsillo de tu equipo</h3>
-      <p>El almacenista recoge con el teléfono en la mano, el vendedor cobra desde el piso y el gerente revisa la IA donde esté. Es el mismo BODEX, acomodado a la pantalla chica.</p>
+      <p>El almacenista recoge con el teléfono en la mano, el vendedor cobra desde el piso y el gerente revisa la IA donde esté. Es el mismo BODEX, con pestañas abajo y modo nocturno para el turno de la tarde.</p>
     </div>
     <div class="teles">
       <img src="img/tel-recoleccion.webp" width="540" height="993" loading="lazy" alt="Recolección en el teléfono">
@@ -136,8 +164,61 @@
   </article>
 </section>
 
+<section id="roles" class="roles">
+  <div class="enc">
+    <h2>Para quién es</h2>
+    <p class="lead">Para centros de distribución, bodegas y tiendas con almacén. Cada persona entra con su ID y ve solo lo que le toca.</p>
+  </div>
+  <ul class="lista-roles">
+    <li><h3>Gerente</h3><p>Revisa ventas, inventario e IA, administra empleados y supervisa la caja.</p></li>
+    <li><h3>Supervisor</h3><p>Dibuja el plano, recibe mercancía, autoriza traspasos y atiende quejas.</p></li>
+    <li><h3>Vendedor</h3><p>Arma pedidos, consulta existencias y ve las promociones del día.</p></li>
+    <li><h3>Cajero</h3><p>Cobra, hace devoluciones y entrega su corte al cerrar el turno.</p></li>
+    <li><h3>Almacenista</h3><p>Recoge pedidos con la ruta en el teléfono y registra entradas y salidas.</p></li>
+    <li><h3>Montacarguista</h3><p>Atiende las paradas que van en niveles altos o con carga pesada.</p></li>
+  </ul>
+</section>
+
+<section id="seguridad" class="seguridad">
+  <div class="seg-int">
+    <div class="enc">
+      <h2>Cómo funciona y cómo cuida tus datos</h2>
+      <p class="lead">Una computadora del almacén es el servidor. Las demás computadoras y los teléfonos se conectan a ella por la red local.</p>
+    </div>
+    <figure class="red-diag">
+      <svg class="horizontal" viewBox="0 0 640 250" role="img" aria-label="Diagrama: la computadora servidor con la base de datos, conectada por el Wi-Fi del almacén a computadoras y teléfonos; internet queda fuera">
+        <g class="nube-fuera"><rect x="520" y="14" width="108" height="44" rx="22"/><text x="574" y="41">Internet</text><path d="M560 64 L470 112"/><path class="tache" d="M505 80l14 14M519 80l-14 14"/></g>
+        <g class="nodo srv"><rect x="236" y="96" width="168" height="78" rx="12"/><text x="320" y="128" class="t1">Servidor BODEX</text><text x="320" y="150" class="t2">datos y respaldo diario</text></g>
+        <g class="enlaces"><path d="M236 135H120M404 135H520M320 174V214"/></g>
+        <g class="nodo"><rect x="22" y="104" width="98" height="62" rx="10"/><text x="71" y="133" class="t1">Caja</text><text x="71" y="152" class="t2">BODEX.exe</text></g>
+        <g class="nodo"><rect x="520" y="104" width="98" height="62" rx="10"/><text x="569" y="133" class="t1">Oficina</text><text x="569" y="152" class="t2">BODEX.exe</text></g>
+        <g class="nodo"><rect x="230" y="198" width="180" height="44" rx="10"/><text x="320" y="225" class="t1">Teléfonos del equipo</text></g>
+        <text x="320" y="78" class="wifi">Wi-Fi del almacén, cifrado con HTTPS</text>
+      </svg>
+      <svg class="vertical" viewBox="0 0 320 400" aria-hidden="true">
+        <g class="nube-fuera"><rect x="196" y="10" width="110" height="40" rx="20"/><text x="251" y="35">Internet</text><path d="M240 56 L210 92"/><path class="tache" d="M216 66l12 12M228 66l-12 12"/></g>
+        <text x="100" y="84" class="wifi">Wi-Fi del almacén, con HTTPS</text>
+        <g class="nodo srv"><rect x="60" y="100" width="200" height="74" rx="12"/><text x="160" y="132" class="t1">Servidor BODEX</text><text x="160" y="154" class="t2">datos y respaldo diario</text></g>
+        <g class="enlaces"><path d="M110 174V250M210 174V250M160 174V318"/></g>
+        <g class="nodo"><rect x="18" y="250" width="124" height="56" rx="10"/><text x="80" y="276" class="t1">Caja</text><text x="80" y="294" class="t2">BODEX.exe</text></g>
+        <g class="nodo"><rect x="178" y="250" width="124" height="56" rx="10"/><text x="240" y="276" class="t1">Oficina</text><text x="240" y="294" class="t2">BODEX.exe</text></g>
+        <g class="nodo"><rect x="40" y="330" width="240" height="50" rx="10"/><text x="160" y="360" class="t1">Teléfonos del equipo</text></g>
+      </svg>
+    </figure>
+    <ul class="protecciones">
+      <li><h3>Tus datos se quedan en tu almacén</h3><p>No hay nube de por medio. Ni la IA manda información fuera.</p></li>
+      <li><h3>Conexión cifrada</h3><p>Todo viaja por HTTPS con un certificado propio de BODEX. La app de Android solo confía en tu servidor.</p></li>
+      <li><h3>Contraseñas que no se pueden leer</h3><p>Se guardan cifradas y cada empleado recibe la suya. La sesión se suspende sola si nadie la usa.</p></li>
+      <li><h3>Permisos por rol y por horario</h3><p>Cada rol ve solo su parte, y nadie entra fuera de su turno ni de vacaciones.</p></li>
+      <li><h3>Respaldo todos los días</h3><p>BODEX copia la base de datos cada día, y las actualizaciones regresan solas a la versión anterior si algo falla.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section id="descargas" class="descargas">
-  <h2>Descargas</h2>
+  <div class="enc">
+    <h2>Descargas</h2>
+  </div>
   <p class="aviso-pub" hidden>Las descargas se activan en cuanto se publique esta página en GitHub.</p>
 
   <ul class="archivos">
@@ -196,42 +277,66 @@
 </section>
 
 <section id="instalar" class="instalar">
-  <h2>Cómo se instala</h2>
-  <p class="lead">Una computadora del almacén guarda los datos y las demás se conectan a ella por el Wi-Fi. No hace falta internet, pero esa computadora tiene que estar prendida mientras se trabaja.</p>
+  <div class="enc">
+    <h2>Cómo se instala</h2>
+    <p class="lead">No hace falta internet, pero la computadora servidor tiene que estar prendida mientras se trabaja.</p>
+  </div>
   <ol class="pasos">
     <li>
       <h3>La computadora servidor</h3>
-      <p>Instala <a href="https://dev.mysql.com/downloads/installer/" rel="noopener">MySQL 8</a> y luego BODEX-Setup.exe. Al abrir BODEX elige <i>Ser el servidor de BODEX</i> y escribe la contraseña de MySQL una vez. BODEX crea su base, su certificado de seguridad y su respaldo diario.</p>
+      <p>Instala <a href="https://dev.mysql.com/downloads/installer/" rel="noopener">MySQL 8</a> y luego BODEX-Setup.exe. Al abrir BODEX elige <i>Ser el servidor de BODEX</i> y escribe la contraseña de MySQL una vez. BODEX crea su base, su certificado y su respaldo diario.</p>
     </li>
     <li>
       <h3>Las demás computadoras</h3>
       <p>Instala el mismo BODEX-Setup.exe y elige <i>Conectarse al servidor</i>. Busca el servidor solo en la red.</p>
     </li>
     <li>
-      <h3>Los teléfonos Android</h3>
-      <p>Conéctalos al mismo Wi-Fi, instala BODEX.apk y ábrelo. También puedes descargarlo desde el servidor: ícono de BODEX junto al reloj › <i>Instalar en teléfonos</i>.</p>
+      <h3>Los teléfonos</h3>
+      <p>Conéctalos al mismo Wi-Fi e instala BODEX.apk. También se descarga desde el servidor: ícono de BODEX junto al reloj › <i>Instalar en teléfonos</i>.</p>
     </li>
     <li>
       <h3>Entrar</h3>
-      <p>Cada empleado entra con su ID y su contraseña, y ve solo lo que le toca según su rol. La primera vez, BODEX le enseña la pantalla con un recorrido corto.</p>
+      <p>Cada empleado entra con su ID y su contraseña. La primera vez, BODEX le enseña su pantalla con un recorrido corto.</p>
     </li>
   </ol>
 </section>
 
 <section id="nosotros" class="nosotros">
-  <h2>Nosotros</h2>
-  <p>OptiCore desarrolla software para la operación de almacenes y centros de distribución. Nació como proyecto de Ingeniería en Sistemas Computacionales en el Tecnológico de Estudios Superiores de Huichapan.</p>
-  <p>BODEX es nuestro primer producto. Lo diseñamos pensando en un centro de distribución real: el que recibe, acomoda, recoge, vende y tiene que cuadrar la caja todos los días.</p>
-  <p class="firma">Luis Ronaldo Hernández Juárez<br><span>Ingeniería en Sistemas Computacionales, TESH</span></p>
+  <div class="nos-txt">
+    <h2>Nosotros</h2>
+    <p>OptiCore desarrolla software para la operación de almacenes y centros de distribución. Nació como proyecto de Ingeniería en Sistemas Computacionales en el Tecnológico de Estudios Superiores de Huichapan.</p>
+    <p>BODEX es nuestro primer producto. Lo diseñamos pensando en un centro de distribución real: el que recibe, acomoda, recoge, vende y tiene que cuadrar la caja todos los días.</p>
+    <p class="firma">Luis Ronaldo Hernández Juárez<br><span>Ingeniería en Sistemas Computacionales, TESH</span></p>
+  </div>
+  <aside id="contacto" class="contacto" aria-labelledby="contacto-t">
+    <h2 id="contacto-t">Contacto</h2>
+    <p>¿Quieres BODEX en tu almacén, o encontraste algo que mejorar? Mientras abrimos un correo de la empresa, escríbenos en GitHub.</p>
+    <a class="btn btn-linea" href="https://github.com/LuisRonaldo72/opticore/issues/new" rel="noopener">Escribir a OptiCore</a>
+  </aside>
 </section>
 
 </main>
 
 <footer class="pie">
-  <p>© 2026 OptiCore. BODEX es un producto de OptiCore.</p>
-  <p>Letra Plus Jakarta Sans, con licencia SIL Open Font License.</p>
+  <div class="pie-int">
+    <div class="pie-marca">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="3" y="3" width="34" height="34" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/>
+        <path d="M11 29V18h9v-7h9" fill="none" stroke="var(--ruta-clara)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="29" cy="11" r="3.6" fill="var(--cinta)" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <p><b>OptiCore</b><br>Software para almacenes y centros de distribución.</p>
+    </div>
+    <nav aria-label="Producto"><h2>Producto</h2><a href="#bodex">BODEX</a><a href="#roles">Para quién es</a><a href="#seguridad">Seguridad</a></nav>
+    <nav aria-label="Recursos"><h2>Recursos</h2><a href="#descargas">Descargas</a><a href="manuales/BODEX-Manual-de-usuario.pdf">Manual de usuario</a><a href="manuales/BODEX-Manual-tecnico.pdf">Manual técnico</a></nav>
+    <nav aria-label="Empresa"><h2>Empresa</h2><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+  </div>
+  <div class="pie-legal">
+    <p>© 2026 OptiCore. BODEX es un producto de OptiCore.</p>
+    <p>Letra Plus Jakarta Sans, con licencia SIL Open Font License.</p>
+  </div>
 </footer>
 
-<script src="sitio.js"></script>
+<script src="sitio.js?v=2"></script>
 </body>
 </html>
